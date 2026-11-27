@@ -62,12 +62,13 @@ def convert_ptestgen_to_pexam(
             )
             continue
 
+        # Correct answer first (pexams shuffles them), or in their fixed order (shuffle=false).
+        position = latest_content.correct_position or 0
         options = [
-            PexamOption(text=latest_content.correct_answer or "", is_correct=True)
-        ] + [
-            PexamOption(text=distractor, is_correct=False) for distractor in latest_content.distractors
+            PexamOption(text=text or "", is_correct=i == position)
+            for i, text in enumerate(latest_content.options_in_print_order)
         ]
-        
+
         pexam_questions.append(
             PexamQuestion(
                 id=i + 1,  # Use sequential ID for pexams
@@ -75,6 +76,7 @@ def convert_ptestgen_to_pexam(
                 text=latest_content.text,
                 points=latest_content.points,
                 options=options,
+                shuffle_options=latest_content.correct_position is None,
                 explanation=latest_content.explanation or "",
                 image_source=image_source,
                 max_image_width=width_str,

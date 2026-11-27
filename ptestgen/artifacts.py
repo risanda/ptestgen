@@ -61,6 +61,7 @@ def _answers_payload(content: QuestionContent) -> Dict:
         "points": content.points,
         "correct": content.correct_answer or "",
         "distractors": content.distractors,
+        "correct_position": content.correct_position,
         "explanation": content.explanation or "",
         "expected_answer": content.expected_answer or "",
         "rubric": content.rubric or "",
@@ -190,6 +191,10 @@ def write_questions_md(records: List[QuestionRecord], output_path: str):
                     attrs.append(f"points={content.points:g}")
                 if content.is_open_answer:
                     attrs.append(f"lines={content.answer_lines:g}")
+                if content.is_multiple_choice and content.correct_position is not None:
+                    attrs.append("shuffle=false")
+                    if content.correct_position:
+                        attrs.append(f"correct={chr(ord('A') + content.correct_position)}")
                 attr_text = f" {{{' '.join(attrs)}}}" if attrs else ""
                 f.write(f"## {record.question_id}{attr_text}\n")
                 
@@ -210,9 +215,8 @@ def write_questions_md(records: List[QuestionRecord], output_path: str):
                     if content.rubric:
                         f.write(f"\n**Rubric:**\n{content.rubric}\n")
                 else:
-                    f.write(f"* {content.correct_answer}\n")
-                    for distractor in content.distractors:
-                        f.write(f"* {distractor}\n")
+                    for option in content.options_in_print_order:
+                        f.write(f"* {option}\n")
 
                     if content.explanation:
                         f.write(f"\n**Explanation:**\n{content.explanation}\n")
@@ -258,6 +262,7 @@ def _deserialize_record(row: Dict[str, str]) -> QuestionRecord:
                 points=float(answers.get('points') or 1.0),
                 correct_answer=answers.get('correct') or None,
                 distractors=answers.get('distractors', []),
+                correct_position=answers.get('correct_position'),
                 explanation=answers.get('explanation') or None,
                 expected_answer=answers.get('expected_answer') or None,
                 rubric=answers.get('rubric') or None,
@@ -392,6 +397,7 @@ def read_questions_md(path: str) -> Dict[str, QuestionContent]:
             questions[parsed.id] = QuestionContent(
                 correct_answer=parsed.options[0],
                 distractors=parsed.options[1:],
+                correct_position=getattr(parsed, "correct_position", None),
                 explanation=parsed.explanation,
                 **common,
             )
@@ -405,11 +411,12 @@ def calculate_changes(old_stage: QuestionStageContent, new_stage: QuestionStageC
     
     q_dist = distance(old_content.text, new_content.text)
     
-    old_answers_str = " ".join(old_content.options) if old_content.is_multiple_choice else " ".join([old_content.expected_answer or "", old_content.rubric or ""])
-    new_answers_str = " ".join(new_content.options) if new_content.is_multiple_choice else " ".join([new_content.expected_answer or "", new_content.rubric or ""])
+    old_answers_str = " ".join(old_content.options_in_print_order) if old_content.is_multiple_choice else " ".join([old_content.expected_answer or "", old_content.rubric or ""])
+    new_answers_str = " ".join(new_content.options_in_print_order) if new_content.is_multiple_choice else " ".join([new_content.expected_answer or "", new_content.rubric or ""])
     a_dist = distance(old_answers_str, new_answers_str)
     
-    status = "modified" if q_dist > 0 or a_dist > 0 else "unchanged"
+    moved = old_content.correct_position != new_content.correct_position
+    status = "modified" if q_dist > 0 or a_dist > 0 or moved else "unchanged"
     
     return ChangeMetrics(
         status=status,

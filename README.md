@@ -91,7 +91,7 @@ False negatives cost more than false positives, so the model should predict the 
 - 50 %: lower threshold means more positives predicted.
 ```
 
-- **Multiple choice:** the first option is the correct one; it is shuffled in each exam version.
+- **Multiple choice:** the first option is the correct one; it is shuffled in each exam version. `{shuffle=false correct=C}` keeps the written order instead (e.g. `Figure A` to `Figure D` for a figure with panels A-D), with the correct one given by `correct`.
 - **Open answers** (`type=open_answer`): the box size is set by `lines`, at 7 mm per line.
 - **Not printed:** `**Explanation:**`, `**Expected answer:**` and `**Rubric:**` are used for feedback and grading.
 - **Question ids** must be unique.
