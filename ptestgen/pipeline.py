@@ -305,7 +305,10 @@ class PTestGenPipeline:
                custom_header: Optional[str] = None,
                mc_total_points: Optional[float] = None,
                fill_answer_space: bool = False,
-               show_points: str = "auto"
+               show_points: str = "auto",
+               id_label: Optional[str] = None,
+               id_suffix: Optional[str] = None,
+               signature_label: Optional[str] = None,
                ):
         """
         Runs the export part of the pipeline.
@@ -375,6 +378,9 @@ class PTestGenPipeline:
                     mc_total_points=mc_total_points,
                     fill_answer_space=fill_answer_space,
                     show_points=show_points,
+                    id_label=id_label,
+                    id_suffix=id_suffix,
+                    signature_label=signature_label,
                 )
                 print(f"Pexams outputs generated in: {os.path.abspath(output_dir)}")
                 continue
