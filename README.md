@@ -152,6 +152,7 @@ ptestgen export pexams exam.md --exam-title "Midterm" --exam-course "Course" --e
 | `--columns 1\|2\|3`, `--font-size 9pt` | Layout. |
 | `--mc-total-points X`, `--show-points auto\|always\|never` | Points: total for the multiple-choice part, and whether to print `[1.5 pt]`. |
 | `--fill-answer-space` | Open-answer boxes grow to fill the free space of their page. |
+| `--id-label`, `--id-suffix`, `--signature-label` | Ask for something else in the student boxes, e.g. the university e-mail in the ID box (the one read) and the ID number in the signature box: `--id-label "Correo UV" --id-suffix "@alumni.uv.es" --signature-label "Nº identificación"`. |
 | `--shuffle-questions [SEED]`, `--shuffle-answers [SEED]`, `--num-final-questions N` | Order and selection. |
 | `--generate-fakes N`, `--generate-references` | Simulated scans, to test the correction before the exam. |
 
