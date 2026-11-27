@@ -309,6 +309,7 @@ class PTestGenPipeline:
                id_label: Optional[str] = None,
                id_suffix: Optional[str] = None,
                signature_label: Optional[str] = None,
+               model_bubbles: bool = False,
                ):
         """
         Runs the export part of the pipeline.
@@ -381,6 +382,7 @@ class PTestGenPipeline:
                     id_label=id_label,
                     id_suffix=id_suffix,
                     signature_label=signature_label,
+                    model_bubbles=model_bubbles,
                 )
                 print(f"Pexams outputs generated in: {os.path.abspath(output_dir)}")
                 continue

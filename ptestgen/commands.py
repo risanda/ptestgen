@@ -107,6 +107,7 @@ def _export_options(args) -> dict:
         id_label=opt("id_label"),
         id_suffix=opt("id_suffix"),
         signature_label=opt("signature_label"),
+        model_bubbles=opt("model_bubbles", False),
     )
 
 

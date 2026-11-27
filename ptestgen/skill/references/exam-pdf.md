@@ -21,6 +21,7 @@ ptestgen export pexams exam.md --exam-title "Midterm" --exam-course "Course" --e
 | `--show-points auto\|always\|never` | Prints `[1.5 pt]` after each number (auto: when values differ or there are open questions). |
 | `--fill-answer-space` | Grows the open-answer boxes to use the free space at the bottom of each page. |
 | `--id-label`, `--id-suffix`, `--signature-label` | Other contents for the student boxes, e.g. the university e-mail in the ID box (the one read when correcting): `--id-label "Correo UV" --id-suffix "@alumni.uv.es" --signature-label "Nº identificación"`. With a roster (`--input-csv`, `--name-column`), the user part matches its e-mail column. |
+| `--model-bubbles` | Boxes 1..N on the answer sheet where the student marks the model, instead of the model printed: the same sheet for every model, printed apart from stapled questions. Tell students in `--custom-header` to mark the model of their booklet. |
 | `--shuffle-questions`, `--shuffle-answers` | Shuffle seeds. |
 | `--generate-fakes N`, `--generate-references` | Simulated scans (random answers / correct answers) to test the correction before the exam. |
 
