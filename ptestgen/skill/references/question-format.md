@@ -16,7 +16,7 @@ A plain-text file with segments like `PID|...|GARCIA^JUAN|...` follows the stand
 HL7 v2 uses pipe-delimited text segments; v3 and CDA are XML; FHIR is JSON/XML resources.
 ```
 
-- The **first option is the correct one**; options are shuffled in every model. Except with `shuffle=false` (below): for options that name parts of a figure, so that option A is always `Figure A`.
+- The **first option is the correct one**; options are shuffled in every model.
 - The first line starting with `* `, `- ` or `1. ` starts the options, so the question text cannot contain a list.
 - Options are one line each (inline code and math only).
 - `**Explanation:**` is not printed; it explains the answer in reports and feedback.
@@ -47,7 +47,6 @@ A false negative is a patient who dies but was predicted to survive; it costs mo
 | `points=1.5` | Value; printed as `[1.5 pt]` when values differ or there are open questions (`--show-points`). |
 | `lines=8.5`, `height_mm=60`, `show_lines=true` | Open-answer box. |
 | `font_size=8pt` | Per-question font size. |
-| `shuffle=false correct=C` | Multiple choice: options printed in the written order in every model and export; `correct` is the right one (letter, or number from 1; default the first). For `Figure A`…`Figure D` options answering a figure with panels A-D. |
 
 ## Text features (question text, options, custom header)
 

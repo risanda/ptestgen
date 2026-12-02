@@ -18,9 +18,6 @@ class QuestionContent(BaseModel):
     points: float = 1.0
     correct_answer: Optional[str] = None
     distractors: List[str] = Field(default_factory=list)
-    # None: the options are shuffled. Otherwise (`shuffle=false` in questions.md) they are printed in a
-    # fixed order, the distractors in theirs and the correct answer at this 0-based position.
-    correct_position: Optional[int] = None
     explanation: Optional[str] = None
     expected_answer: Optional[str] = None
     rubric: Optional[str] = None
@@ -34,15 +31,6 @@ class QuestionContent(BaseModel):
         if self.question_type != "multiple_choice" or self.correct_answer is None:
             return []
         return [self.correct_answer] + self.distractors
-
-    @property
-    def options_in_print_order(self) -> List[str]:
-        """The options as written in questions.md: correct one first, or in their fixed order."""
-        options = self.options
-        if self.correct_position is None or not options:
-            return options
-        rest = options[1:]
-        return rest[:self.correct_position] + [options[0]] + rest[self.correct_position:]
 
     @property
     def is_multiple_choice(self) -> bool:
