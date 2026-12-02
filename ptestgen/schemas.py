@@ -22,6 +22,11 @@ class QuestionContent(BaseModel):
     expected_answer: Optional[str] = None
     rubric: Optional[str] = None
     answer_lines: float = 8  # may be fractional, e.g. 8.5
+    # The rest of the open-answer box, as in pexams' PexamAnswerArea: an exact height, writing
+    # guide lines, and an image printed inside the box (a grid or axes to draw on).
+    answer_height_mm: Optional[float] = None
+    answer_show_lines: bool = False
+    answer_background: Optional[str] = None
     # The image a question was generated from (`generate -i`); images written in questions.md stay in the text.
     image_reference: Optional[str] = None
 

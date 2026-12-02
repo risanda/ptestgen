@@ -75,3 +75,29 @@ def test_export_creates_metadata_tsv_from_hand_written_markdown(tmp_path):
     records = {rec.question_id: rec for rec in artifacts.read_metadata_tsv(str(tsv_path))}
     assert set(records) == {"open_1", "mc_1"}
     assert records["open_1"].get_latest_content().answer_lines == 8.5
+
+
+def test_the_whole_answer_box_goes_through_markdown_tsv_and_pexams(tmp_path):
+    from ptestgen.pexams_converter import convert_ptestgen_to_pexam
+
+    md_path = tmp_path / "questions.md"
+    md_path.write_text(
+        "## grid {type=open_answer lines=10 height_mm=80 show_lines=true background=grids/bode.svg}\n"
+        "Draw the Bode magnitude plot.\n",
+        encoding="utf-8",
+    )
+    content = artifacts.read_questions_md(str(md_path))["grid"]
+    assert (content.answer_height_mm, content.answer_show_lines, content.answer_background) == (80, True, "grids/bode.svg")
+
+    record = QuestionRecord(question_id="grid", final=QuestionStageContent(content=content))
+    out_md, out_tsv = tmp_path / "out.md", tmp_path / "out.tsv"
+    artifacts.write_artifacts([record], str(out_md), str(out_tsv))
+    from_tsv = artifacts.read_metadata_tsv(str(out_tsv))[0].get_latest_content()
+    from_md = artifacts.read_questions_md(str(out_md))["grid"]
+    for c in (from_tsv, from_md):
+        assert (c.answer_height_mm, c.answer_show_lines, c.answer_background) == (80, True, "grids/bode.svg")
+
+    area = convert_ptestgen_to_pexam([record], str(md_path))[0].answer_area
+    assert (area.height_mm, area.show_lines) == (80, True)
+    if "background" in type(area).model_fields:
+        assert area.background == "grids/bode.svg"

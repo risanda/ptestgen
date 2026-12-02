@@ -46,6 +46,7 @@ A false negative is a patient who dies but was predicted to survive; it costs mo
 | `type=open_answer` (or `open`) | Open question (default: multiple choice). |
 | `points=1.5` | Value; printed as `[1.5 pt]` when values differ or there are open questions (`--show-points`). |
 | `lines=8.5`, `height_mm=60`, `show_lines=true` | Open-answer box. |
+| `background=grid.svg` | Open answer: an image printed inside the box and scaled to fill it (a grid or labelled axes to draw on), relative to the `.md`; give the box a `height_mm` that matches the image. Needs a pexams with images inside the box. |
 | `font_size=8pt` | Per-question font size. |
 
 ## Text features (question text, options, custom header)

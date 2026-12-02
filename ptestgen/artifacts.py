@@ -65,6 +65,9 @@ def _answers_payload(content: QuestionContent) -> Dict:
         "expected_answer": content.expected_answer or "",
         "rubric": content.rubric or "",
         "answer_lines": content.answer_lines,
+        "answer_height_mm": content.answer_height_mm,
+        "answer_show_lines": content.answer_show_lines,
+        "answer_background": content.answer_background or "",
     }
 
 
@@ -190,6 +193,12 @@ def write_questions_md(records: List[QuestionRecord], output_path: str):
                     attrs.append(f"points={content.points:g}")
                 if content.is_open_answer:
                     attrs.append(f"lines={content.answer_lines:g}")
+                    if content.answer_show_lines:
+                        attrs.append("show_lines=true")
+                    if content.answer_height_mm is not None:
+                        attrs.append(f"height_mm={content.answer_height_mm:g}")
+                    if content.answer_background:
+                        attrs.append(f"background={content.answer_background}")
                 attr_text = f" {{{' '.join(attrs)}}}" if attrs else ""
                 f.write(f"## {record.question_id}{attr_text}\n")
                 
@@ -262,6 +271,9 @@ def _deserialize_record(row: Dict[str, str]) -> QuestionRecord:
                 expected_answer=answers.get('expected_answer') or None,
                 rubric=answers.get('rubric') or None,
                 answer_lines=float(answers.get('answer_lines') or 8),
+                answer_height_mm=float(answers['answer_height_mm']) if answers.get('answer_height_mm') else None,
+                answer_show_lines=bool(answers.get('answer_show_lines')),
+                answer_background=answers.get('answer_background') or None,
             )
         return None
 
@@ -386,6 +398,10 @@ def read_questions_md(path: str) -> Dict[str, QuestionContent]:
                 expected_answer=parsed.expected_answer,
                 rubric=parsed.rubric,
                 answer_lines=parsed.answer_area.lines,
+                answer_height_mm=parsed.answer_area.height_mm,
+                answer_show_lines=parsed.answer_area.show_lines,
+                # Only pexams versions with images inside the box parse it.
+                answer_background=getattr(parsed.answer_area, "background", None),
                 **common,
             )
         else:

@@ -4,6 +4,18 @@ from typing import List, Optional
 from .schemas import QuestionRecord
 from pexams.schemas import PexamAnswerArea, PexamQuestion, PexamOption
 
+def _answer_area(content) -> PexamAnswerArea:
+    """The whole open-answer box of a question: lines, exact height, guide lines and background image."""
+    area = dict(lines=content.answer_lines, height_mm=content.answer_height_mm, show_lines=content.answer_show_lines)
+    if content.answer_background:
+        if "background" not in PexamAnswerArea.model_fields:
+            logging.warning("This pexams version cannot print an image inside the answer box; "
+                            "'background=%s' is ignored.", content.answer_background)
+        else:
+            area["background"] = content.answer_background
+    return PexamAnswerArea(**area)
+
+
 def convert_ptestgen_to_pexam(
     records: List[QuestionRecord],
     input_md_path: str,
@@ -54,7 +66,7 @@ def convert_ptestgen_to_pexam(
                     options=[],
                     expected_answer=latest_content.expected_answer,
                     rubric=latest_content.rubric,
-                    answer_area=PexamAnswerArea(lines=latest_content.answer_lines),
+                    answer_area=_answer_area(latest_content),
                     image_source=image_source,
                     max_image_width=width_str,
                     max_image_height=height_str,
