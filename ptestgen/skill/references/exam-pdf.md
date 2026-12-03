@@ -19,6 +19,7 @@ ptestgen export pexams exam.md --exam-title "Midterm" --exam-course "Course" --e
 | `--columns 1\|2\|3`, `--font-size 9pt` | Layout; 2 columns suit long multiple-choice tests. |
 | `--mc-total-points X` | Splits X points evenly among the multiple-choice questions (open questions keep their `points`). |
 | `--show-points auto\|always\|never` | Prints `[1.5 pt]` after each number (auto: when values differ or there are open questions). |
+| `--sheet-note TEXT`, `--no-incorrect-example` | The answer sheet's instructions box: one more point at the end (Markdown, e.g. "a sheet without model and ID invalidates the exam") and without the crossed-out "Incorrect" example. The box is not read when correcting, but it must end above the signature box: keep the note to two lines. |
 | `--fill-answer-space` | Grows the open-answer boxes to use the free space at the bottom of each page. |
 | `--id-label`, `--id-suffix`, `--signature-label` | Other contents for the student boxes, e.g. the university e-mail in the ID box (the one read when correcting): `--id-label "Correo UV" --id-suffix "@alumni.uv.es" --signature-label "Nº identificación"`. With a roster (`--input-csv`, `--name-column`), the user part matches its e-mail column. |
 | `--model-bubbles` | Boxes 1..N on the answer sheet where the student marks the model, instead of the model printed: the same sheet for every model, printed apart from stapled questions. Tell students in `--custom-header` to mark the model of their booklet. |
