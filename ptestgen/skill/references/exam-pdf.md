@@ -19,6 +19,7 @@ ptestgen export pexams exam.md --exam-title "Midterm" --exam-course "Course" --e
 | `--columns 1\|2\|3`, `--font-size 9pt` | Layout; 2 columns suit long multiple-choice tests. |
 | `--mc-total-points X` | Splits X points evenly among the multiple-choice questions (open questions keep their `points`). |
 | `--show-points auto\|always\|never` | Prints `[1.5 pt]` after each number (auto: when values differ or there are open questions). |
+| `--sheet-note TEXT`, `--no-incorrect-example` | The answer sheet's instructions box: one more point at the end (Markdown, e.g. "a sheet without model and ID invalidates the exam") and without the crossed-out "Incorrect" example. The box is not read when correcting, but it must end above the signature box: keep the note to two lines. |
 | `--fill-answer-space` | Grows the open-answer boxes to use the free space at the bottom of each page. |
 | `--shuffle-questions`, `--shuffle-answers` | Shuffle seeds. |
 | `--generate-fakes N`, `--generate-references` | Simulated scans (random answers / correct answers) to test the correction before the exam. |
