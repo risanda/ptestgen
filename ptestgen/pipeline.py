@@ -307,6 +307,7 @@ class PTestGenPipeline:
                fill_answer_space: bool = False,
                show_points: str = "auto",
                model_bubbles: bool = False,
+               mark_model: bool = False,
                ):
         """
         Runs the export part of the pipeline.
@@ -377,6 +378,7 @@ class PTestGenPipeline:
                     fill_answer_space=fill_answer_space,
                     show_points=show_points,
                     model_bubbles=model_bubbles,
+                    mark_model=mark_model,
                 )
                 print(f"Pexams outputs generated in: {os.path.abspath(output_dir)}")
                 continue

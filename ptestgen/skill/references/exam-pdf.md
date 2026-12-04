@@ -21,6 +21,7 @@ ptestgen export pexams exam.md --exam-title "Midterm" --exam-course "Course" --e
 | `--show-points auto\|always\|never` | Prints `[1.5 pt]` after each number (auto: when values differ or there are open questions). |
 | `--fill-answer-space` | Grows the open-answer boxes to use the free space at the bottom of each page. |
 | `--model-bubbles` | Boxes 1..N on the answer sheet where the student marks the model, instead of the model printed: the same sheet for every model, printed apart from stapled questions. Tell students in `--custom-header` to mark the model of their booklet. |
+| `--mark-model` | Implies `--model-bubbles`, with each model's box already filled on its own sheet: the sheet is stapled on top of its questions and students tear it off to hand it in; they mark nothing. |
 | `--shuffle-questions`, `--shuffle-answers` | Shuffle seeds. |
 | `--generate-fakes N`, `--generate-references` | Simulated scans (random answers / correct answers) to test the correction before the exam. |
 

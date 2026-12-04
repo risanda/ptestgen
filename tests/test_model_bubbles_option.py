@@ -15,3 +15,9 @@ def test_model_bubbles_reaches_the_export():
 def test_it_is_off_by_default():
     assert _export_options(build_parser().parse_args(["export", "pexams", "exam.md"]))["model_bubbles"] is False
     assert _export_options(build_parser().parse_args(["export", "gift", "exam.md"]))["model_bubbles"] is False
+
+
+def test_mark_model_reaches_the_export():
+    options = _export_options(build_parser().parse_args(["export", "pexams", "exam.md", "--mark-model"]))
+    assert options["mark_model"] is True and options["model_bubbles"] is False
+    assert _export_options(build_parser().parse_args(["export", "pexams", "exam.md"]))["mark_model"] is False

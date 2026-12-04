@@ -105,6 +105,7 @@ def _export_options(args) -> dict:
         fill_answer_space=opt("fill_answer_space", False),
         show_points=opt("show_points", "auto"),
         model_bubbles=opt("model_bubbles", False),
+        mark_model=opt("mark_model", False),
     )
 
 
