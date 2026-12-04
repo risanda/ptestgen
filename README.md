@@ -155,6 +155,7 @@ ptestgen export pexams exam.md --exam-title "Midterm" --exam-course "Course" --e
 | `--fill-answer-space` | Open-answer boxes grow to fill the free space of their page. |
 | `--id-label`, `--id-suffix`, `--signature-label` | Ask for something else in the student boxes, e.g. the university e-mail in the ID box (the one read) and the ID number in the signature box: `--id-label "Correo UV" --id-suffix "@alumni.uv.es" --signature-label "Nº identificación"`. |
 | `--model-bubbles` | The student marks the model in a row of boxes instead of finding it printed: one answer sheet for every model, to print apart from the (stapled) questions. `ptestgen correct pexams` reads the marked box. |
+| `--mark-model` | The boxes of `--model-bubbles` (implied), with each model's box already filled on its own sheet: print each model with its answer sheet stapled on top, and students tear the sheet off to hand it in. |
 | `--shuffle-questions [SEED]`, `--shuffle-answers [SEED]`, `--num-final-questions N` | Order and selection. |
 | `--generate-fakes N`, `--generate-references` | Simulated scans, to test the correction before the exam. |
 

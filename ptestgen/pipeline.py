@@ -312,6 +312,7 @@ class PTestGenPipeline:
                model_bubbles: bool = False,
                sheet_note: Optional[str] = None,
                incorrect_example: bool = True,
+               mark_model: bool = False,
                ):
         """
         Runs the export part of the pipeline.
@@ -387,6 +388,7 @@ class PTestGenPipeline:
                     model_bubbles=model_bubbles,
                     sheet_note=sheet_note,
                     incorrect_example=incorrect_example,
+                    mark_model=mark_model,
                 )
                 print(f"Pexams outputs generated in: {os.path.abspath(output_dir)}")
                 continue

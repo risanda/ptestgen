@@ -110,6 +110,7 @@ def _export_options(args) -> dict:
         model_bubbles=opt("model_bubbles", False),
         sheet_note=opt("sheet_note"),
         incorrect_example=not opt("no_incorrect_example", False),
+        mark_model=opt("mark_model", False),
     )
 
 
