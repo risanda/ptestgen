@@ -313,6 +313,7 @@ class PTestGenPipeline:
                sheet_note: Optional[str] = None,
                incorrect_example: bool = True,
                mark_model: bool = False,
+               pack_questions: bool = False,
                ):
         """
         Runs the export part of the pipeline.
@@ -389,6 +390,7 @@ class PTestGenPipeline:
                     sheet_note=sheet_note,
                     incorrect_example=incorrect_example,
                     mark_model=mark_model,
+                    pack_questions=pack_questions,
                 )
                 print(f"Pexams outputs generated in: {os.path.abspath(output_dir)}")
                 continue

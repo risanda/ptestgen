@@ -111,6 +111,7 @@ def _export_options(args) -> dict:
         sheet_note=opt("sheet_note"),
         incorrect_example=not opt("no_incorrect_example", False),
         mark_model=opt("mark_model", False),
+        pack_questions=opt("pack_questions", False),
     )
 
 
