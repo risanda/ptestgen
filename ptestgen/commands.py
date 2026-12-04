@@ -104,6 +104,7 @@ def _export_options(args) -> dict:
         mc_total_points=opt("mc_total_points"),
         fill_answer_space=opt("fill_answer_space", False),
         show_points=opt("show_points", "auto"),
+        pack_questions=opt("pack_questions", False),
     )
 
 

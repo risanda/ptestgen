@@ -19,6 +19,7 @@ ptestgen export pexams exam.md --exam-title "Midterm" --exam-course "Course" --e
 | `--columns 1\|2\|3`, `--font-size 9pt` | Layout; 2 columns suit long multiple-choice tests. |
 | `--mc-total-points X` | Splits X points evenly among the multiple-choice questions (open questions keep their `points`). |
 | `--show-points auto\|always\|never` | Prints `[1.5 pt]` after each number (auto: when values differ or there are open questions). |
+| `--pack-questions` | Reorders the questions to fill the columns of the pages (fewer pages): pexams measures them in the browser and keeps the new order only if it saves pages. Every model gets that order; the keys change with it. Multiple-choice exams only. Rerun it after changing any question. |
 | `--fill-answer-space` | Grows the open-answer boxes to use the free space at the bottom of each page. |
 | `--shuffle-questions`, `--shuffle-answers` | Shuffle seeds. |
 | `--generate-fakes N`, `--generate-references` | Simulated scans (random answers / correct answers) to test the correction before the exam. |

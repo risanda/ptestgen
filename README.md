@@ -151,6 +151,7 @@ ptestgen export pexams exam.md --exam-title "Midterm" --exam-course "Course" --e
 | `--exam-title`, `--exam-course`, `--exam-date`, `--custom-header FILE.md` | Header and instructions. |
 | `--columns 1\|2\|3`, `--font-size 9pt` | Layout. |
 | `--mc-total-points X`, `--show-points auto\|always\|never` | Points: total for the multiple-choice part, and whether to print `[1.5 pt]`. |
+| `--pack-questions` | Reorder the questions to fill the columns of the printed pages (fewer pages), the same order in every model; kept only if it saves pages. Not for exams with open-answer questions. |
 | `--fill-answer-space` | Open-answer boxes grow to fill the free space of their page. |
 | `--shuffle-questions [SEED]`, `--shuffle-answers [SEED]`, `--num-final-questions N` | Order and selection. |
 | `--generate-fakes N`, `--generate-references` | Simulated scans, to test the correction before the exam. |
